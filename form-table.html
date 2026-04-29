@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>טופס אנשי קשר</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      color: #1a1a2e;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      max-width: 620px;
+      margin: 0 auto 32px;
+      padding: 28px 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    input {
+      padding: 9px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #fafafa;
+    }
+
+    input:focus {
+      border-color: #4f46e5;
+      background: #fff;
+    }
+
+    input.error {
+      border-color: #e53e3e;
+    }
+
+    .error-msg {
+      font-size: 0.78rem;
+      color: #e53e3e;
+      min-height: 1em;
+    }
+
+    .btn-submit {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-submit:hover { background: #4338ca; }
+
+    /* Table section */
+    .table-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #1a1a2e;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.95rem;
+      padding: 32px 0;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: none;
+    }
+
+    thead {
+      background: #f1f0ff;
+    }
+
+    th {
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #4f46e5;
+      text-align: right;
+      border-bottom: 1.5px solid #e5e7eb;
+    }
+
+    td {
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:nth-child(even) { background: #fafafa; }
+
+    tbody tr:hover { background: #f5f3ff; }
+
+    .btn-delete {
+      padding: 4px 10px;
+      background: none;
+      border: 1.5px solid #e53e3e;
+      color: #e53e3e;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .btn-delete:hover {
+      background: #e53e3e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>טופס אנשי קשר</h1>
+
+  <div class="card">
+    <form id="contactForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" placeholder="ישראל ישראלי" />
+          <span class="error-msg" id="nameErr"></span>
+        </div>
+        <div class="field">
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" placeholder="050-0000000" />
+          <span class="error-msg" id="phoneErr"></span>
+        </div>
+        <div class="field full">
+          <label for="email">מייל</label>
+          <input type="email" id="email" placeholder="name@example.com" />
+          <span class="error-msg" id="emailErr"></span>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">הוסף לטבלה</button>
+    </form>
+  </div>
+
+  <div class="table-wrapper">
+    <h2>רשימת אנשי קשר</h2>
+    <div class="empty-state" id="emptyState">אין רשומות עדיין — מלא את הטופס והוסף!</div>
+    <table id="contactTable">
+      <thead>
+        <tr>
+          <th>שם מלא</th>
+          <th>מייל</th>
+          <th>טלפון</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form       = document.getElementById('contactForm');
+    const nameInput  = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const tbody      = document.getElementById('tableBody');
+    const table      = document.getElementById('contactTable');
+    const emptyState = document.getElementById('emptyState');
+
+    function setError(input, errEl, msg) {
+      input.classList.toggle('error', !!msg);
+      errEl.textContent = msg;
+    }
+
+    function validate() {
+      let ok = true;
+
+      if (!nameInput.value.trim()) {
+        setError(nameInput, document.getElementById('nameErr'), 'נא להזין שם');
+        ok = false;
+      } else {
+        setError(nameInput, document.getElementById('nameErr'), '');
+      }
+
+      const emailVal = emailInput.value.trim();
+      if (!emailVal) {
+        setError(emailInput, document.getElementById('emailErr'), 'נא להזין מייל');
+        ok = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setError(emailInput, document.getElementById('emailErr'), 'כתובת מייל לא תקינה');
+        ok = false;
+      } else {
+        setError(emailInput, document.getElementById('emailErr'), '');
+      }
+
+      if (!phoneInput.value.trim()) {
+        setError(phoneInput, document.getElementById('phoneErr'), 'נא להזין טלפון');
+        ok = false;
+      } else {
+        setError(phoneInput, document.getElementById('phoneErr'), '');
+      }
+
+      return ok;
+    }
+
+    function updateVisibility() {
+      const hasRows = tbody.rows.length > 0;
+      table.style.display      = hasRows ? 'table' : 'none';
+      emptyState.style.display = hasRows ? 'none'  : 'block';
+    }
+
+    function deleteRow(btn) {
+      btn.closest('tr').remove();
+      updateVisibility();
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${nameInput.value.trim()}</td>
+        <td>${emailInput.value.trim()}</td>
+        <td>${phoneInput.value.trim()}</td>
+        <td><button class="btn-delete" onclick="deleteRow(this)">מחק</button></td>
+      `;
+      tbody.appendChild(tr);
+
+      form.reset();
+      ['name','email','phone'].forEach(id => {
+        document.getElementById(id).classList.remove('error');
+      });
+      ['nameErr','emailErr','phoneErr'].forEach(id => {
+        document.getElementById(id).textContent = '';
+      });
+
+      updateVisibility();
+    });
+  </script>
+</body>
+</html>
