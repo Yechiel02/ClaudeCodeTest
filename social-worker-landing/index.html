@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="איילת גלזר — עובדת סוציאלית MSW. טיפול פרטני לצעירים ומבוגרים בירושלים ובזום. תחומים: תהליכי שינוי, משברי חיים, טראומה, אובדן.">
+  <title>איילת גלזר | עובדת סוציאלית MSW</title>
+  <meta property="og:title" content="איילת גלזר | עובדת סוציאלית MSW">
+  <meta property="og:description" content="מרחב בטוח לצמיחה ושינוי. טיפול פרטני בירושלים ובזום.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50:  '#FEFCF8',
+              100: '#FAF5EE',
+              200: '#F2E8D8',
+              300: '#E8D5BE',
+            },
+            rose: {
+              muted: '#D4B5AA',
+              light: '#EDD8D2',
+              soft:  '#F5EAE6',
+            },
+            sage: {
+              muted: '#A8BAA3',
+              light: '#C8D8C4',
+              soft:  '#E8F0E6',
+            },
+            sand: {
+              DEFAULT: '#C8A882',
+              dark:    '#A88660',
+              darker:  '#7A6045',
+              text:    '#4A3220',
+            }
+          },
+          fontFamily: { heebo: ['Heebo', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Heebo', sans-serif; }
+    body { background-color: #FAF5EE; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* צורות אורגניות */
+    .blob-a { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; }
+    .blob-b { border-radius: 38% 62% 54% 46% / 44% 60% 40% 56%; }
+    .blob-c { border-radius: 50% 50% 34% 66% / 56% 44% 56% 44%; }
+    .blob-d { border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%; }
+    .blob-photo { border-radius: 62% 38% 50% 50% / 56% 44% 56% 44%; }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1000;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.55);
+    }
+
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(74,50,32,0.12); }
+
+    input, textarea { transition: border-color 0.2s; }
+
+    /* קישוט עלה בוטני */
+    .leaf-decor { opacity: 0.18; pointer-events: none; }
+  </style>
+</head>
+<body class="text-sand-text">
+
+  <!-- ניווט -->
+  <nav class="fixed top-0 w-full bg-cream-100/90 backdrop-blur-sm z-50 border-b border-cream-200">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="font-bold text-xl text-sand-darker">איילת גלזר</span>
+      <div class="hidden md:flex gap-8 text-sand-dark text-sm font-medium">
+        <a href="#about"     class="hover:text-sand transition-colors">על עצמי</a>
+        <a href="#services"  class="hover:text-sand transition-colors">תחומי טיפול</a>
+        <a href="#practical" class="hover:text-sand transition-colors">פרטים פרקטיים</a>
+        <a href="#contact"   class="hover:text-sand transition-colors">צור קשר</a>
+      </div>
+      <a href="https://wa.me/972525844014" target="_blank" rel="noopener"
+         class="bg-sand hover:bg-sand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow">
+        לקביעת פגישה
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-32 pb-24 px-6 bg-cream-100">
+
+    <!-- בלובים דקורטיביים ברקע -->
+    <div class="blob-a absolute -top-16 -left-24 w-72 h-72 bg-rose-light opacity-50 pointer-events-none"></div>
+    <div class="blob-b absolute top-8 left-8 w-48 h-48 bg-sage-light opacity-35 pointer-events-none"></div>
+    <div class="blob-c absolute -bottom-12 left-1/2 w-56 h-56 bg-cream-300 opacity-40 pointer-events-none"></div>
+
+    <!-- עלה בוטני — פינה ימנית תחתונה -->
+    <svg class="leaf-decor absolute bottom-4 left-4 w-28 h-44" viewBox="0 0 80 140" fill="none">
+      <path d="M40 130 C20 100 8 70 12 40 C16 15 40 5 40 5 C40 5 64 15 68 40 C72 70 60 100 40 130Z" fill="#A8BAA3"/>
+      <path d="M40 130 L40 5" stroke="#7A9470" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M40 85 C28 72 16 68 12 55" stroke="#7A9470" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M40 100 C52 86 64 82 68 69" stroke="#7A9470" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M40 68 C30 56 18 52 12 40" stroke="#7A9470" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M40 52 C50 40 62 36 68 24" stroke="#7A9470" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-14 relative z-10">
+
+      <!-- טקסט -->
+      <div class="flex-1 text-center md:text-right fade-in">
+        <p class="text-sand font-medium text-lg mb-2 tracking-wide">עובדת סוציאלית MSW</p>
+        <h1 class="text-5xl md:text-6xl font-extrabold text-sand-darker leading-tight mb-4">איילת גלזר</h1>
+        <p class="text-2xl text-sand-dark font-light mb-10 italic">מרחב בטוח לצמיחה ושינוי</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="https://wa.me/972525844014" target="_blank" rel="noopener"
+             class="bg-sand hover:bg-sand-dark text-white font-semibold px-8 py-4 rounded-full text-lg transition-colors shadow-lg">
+            לקביעת פגישה
+          </a>
+          <a href="#contact"
+             class="border-2 border-sand text-sand-dark hover:bg-cream-200 font-semibold px-8 py-4 rounded-full text-lg transition-colors">
+            יצירת קשר
+          </a>
+        </div>
+      </div>
+
+      <!-- תמונה עם blob מאחורה -->
+      <div class="flex-shrink-0 relative fade-in">
+        <!-- blob מאחורי התמונה -->
+        <div class="blob-d absolute -top-4 -right-4 w-72 h-72 md:w-88 md:h-88 bg-rose-light opacity-60"
+             style="width:310px;height:310px;top:-12px;right:-12px;"></div>
+        <div class="blob-photo relative z-10 overflow-hidden w-64 h-64 md:w-80 md:h-80 shadow-xl">
+          <img src="ProfilePicture.jpg" alt="איילת גלזר — עובדת סוציאלית MSW"
+               class="w-full h-full object-cover object-top">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- על עצמי -->
+  <section id="about" class="relative overflow-hidden py-24 px-6 bg-white">
+
+    <!-- עלה דקורטיבי -->
+    <svg class="leaf-decor absolute top-6 left-6 w-20 h-32" viewBox="0 0 60 100" fill="none">
+      <path d="M30 94 C14 70 6 46 10 24 C13 8 30 3 30 3 C30 3 47 8 50 24 C54 46 46 70 30 94Z" fill="#D4B5AA"/>
+      <path d="M30 94 L30 3" stroke="#B8908A" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M30 60 C22 50 13 47 10 38" stroke="#B8908A" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+      <path d="M30 74 C38 64 47 61 50 52" stroke="#B8908A" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-12 text-center fade-in">על עצמי</h2>
+      <div class="grid md:grid-cols-2 gap-14 items-start">
+
+        <div class="fade-in">
+          <p class="text-xl text-sand-text leading-relaxed mb-8">
+            במהלך השנים ליוויתי אנשים ברגעים לא פשוטים. הטיפול איתי הוא מפגש בגובה העיניים, ומאפשר מרחב קשוב ובטוח שבו אפשר להתקרב לעצמך ולעבור תהליכי שינוי, התפתחות וצמיחה.
+          </p>
+          <!-- ציטוט -->
+          <div class="blob-a bg-rose-soft px-6 py-5 relative">
+            <p class="text-sand-dark italic text-lg leading-relaxed">
+              "אני מאמינה בשיח בגובה העיניים ומרחב בטוח שמאפשר תהליך עמוק ומוביל לשינוי אמיתי"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 text-sand-dark mt-6">
+            <div class="w-8 h-8 rounded-full bg-sage-light flex items-center justify-center">
+              <svg class="w-4 h-4 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span class="font-semibold">15 שנות ניסיון בטיפול</span>
+          </div>
+        </div>
+
+        <div class="fade-in space-y-4">
+          <h3 class="text-xl font-bold text-sand-darker mb-5">השכלה והכשרה</h3>
+
+          <div class="flex gap-3 items-start">
+            <div class="w-2.5 h-2.5 rounded-full bg-sand mt-2 flex-shrink-0"></div>
+            <div>
+              <p class="font-semibold text-sand-text">M.A בעבודה סוציאלית</p>
+              <p class="text-sand text-sm">האוניברסיטה העברית, ירושלים (2018–2019)</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-2.5 h-2.5 rounded-full bg-sand mt-2 flex-shrink-0"></div>
+            <div>
+              <p class="font-semibold text-sand-text">תעודה בפסיכולוגיה ופילוסופיה</p>
+              <p class="text-sand text-sm">האוניברסיטה העברית, ירושלים (2010–2011)</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-2.5 h-2.5 rounded-full bg-sand mt-2 flex-shrink-0"></div>
+            <div>
+              <p class="font-semibold text-sand-text">B.A בעבודה סוציאלית</p>
+              <p class="text-sand text-sm">מכללת "תל חי" (2007–2010)</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-2.5 h-2.5 rounded-full bg-sage-muted mt-2 flex-shrink-0"></div>
+            <div>
+              <p class="font-semibold text-sand-text">קורס CBT (See Far)</p>
+              <p class="text-sand text-sm">מכון לאישורות ופסיכותרפיה (2024)</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-2.5 h-2.5 rounded-full bg-sage-muted mt-2 flex-shrink-0"></div>
+            <div>
+              <p class="font-semibold text-sand-text">קורס טיפול ממוקד בפתרון</p>
+              <p class="text-sand text-sm">משרד הרווחה (2023)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- תחומי טיפול -->
+  <section id="services" class="relative overflow-hidden py-24 px-6 bg-cream-100">
+
+    <div class="blob-b absolute -top-20 -right-20 w-72 h-72 bg-sage-soft opacity-60 pointer-events-none"></div>
+    <div class="blob-a absolute -bottom-16 -left-16 w-60 h-60 bg-rose-soft opacity-50 pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-4 text-center fade-in">תחומי טיפול</h2>
+      <p class="text-sand text-center mb-14 fade-in text-lg">תחומי ההתמחות שלי</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+
+        <div class="relative card-hover fade-in">
+          <div class="blob-a bg-rose-soft px-6 py-8 text-center h-full flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-7 h-7 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-2 text-lg">תהליכי שינוי</h3>
+            <p class="text-sand text-sm leading-relaxed">ליווי בתהליכים של צמיחה אישית ושינוי</p>
+          </div>
+        </div>
+
+        <div class="relative card-hover fade-in">
+          <div class="blob-b bg-sage-soft px-6 py-8 text-center h-full flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-7 h-7 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-2 text-lg">משברי חיים</h3>
+            <p class="text-sand text-sm leading-relaxed">תמיכה וליווי בתקופות קשות של שינוי</p>
+          </div>
+        </div>
+
+        <div class="relative card-hover fade-in">
+          <div class="blob-c bg-cream-200 px-6 py-8 text-center h-full flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-7 h-7 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-2 text-lg">טראומה</h3>
+            <p class="text-sand text-sm leading-relaxed">עיבוד וריפוי חוויות טראומטיות</p>
+          </div>
+        </div>
+
+        <div class="relative card-hover fade-in">
+          <div class="blob-d bg-rose-soft px-6 py-8 text-center h-full flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-7 h-7 text-rose-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-2 text-lg">אובדן</h3>
+            <p class="text-sand text-sm leading-relaxed">ליווי בתהליכי אבל וחוויות אובדן</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- גישה טיפולית -->
+  <section class="relative overflow-hidden py-24 px-6 bg-white">
+
+    <!-- blob גדול ברקע -->
+    <div class="blob-a absolute inset-0 mx-auto my-auto w-3/4 max-w-2xl h-5/6 bg-cream-200 opacity-60 pointer-events-none"
+         style="top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+    <!-- ענף בוטני -->
+    <svg class="leaf-decor absolute bottom-6 left-8 w-24 h-40" viewBox="0 0 70 120" fill="none">
+      <path d="M35 115 C35 115 20 90 22 60 C24 38 35 10 35 10" stroke="#A8BAA3" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="20" cy="52" rx="13" ry="20" fill="#A8BAA3" opacity="0.7" transform="rotate(-30 20 52)"/>
+      <ellipse cx="50" cy="72" rx="11" ry="17" fill="#A8BAA3" opacity="0.6" transform="rotate(25 50 72)"/>
+      <ellipse cx="18" cy="82" rx="10" ry="15" fill="#A8BAA3" opacity="0.5" transform="rotate(-20 18 82)"/>
+      <ellipse cx="52" cy="45" rx="11" ry="16" fill="#A8BAA3" opacity="0.55" transform="rotate(35 52 45)"/>
+    </svg>
+    <svg class="leaf-decor absolute top-6 right-8 w-20 h-32" viewBox="0 0 60 100" fill="none">
+      <path d="M30 95 C30 95 15 72 17 48 C19 28 30 8 30 8" stroke="#D4B5AA" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="16" cy="42" rx="10" ry="16" fill="#D4B5AA" opacity="0.65" transform="rotate(-28 16 42)"/>
+      <ellipse cx="44" cy="58" rx="9" ry="14" fill="#D4B5AA" opacity="0.55" transform="rotate(22 44 58)"/>
+      <ellipse cx="15" cy="65" rx="8" ry="12" fill="#D4B5AA" opacity="0.5" transform="rotate(-18 15 65)"/>
+    </svg>
+
+    <div class="max-w-3xl mx-auto text-center fade-in relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-8">הגישה הטיפולית שלי</h2>
+      <p class="text-sand-text text-xl leading-relaxed mb-6">
+        אני עובדת בגישה דינמית, תוך שילוב אקלקטי של כלים מעולמות טיפוליים שונים — CBT, טיפול ממוקד בפתרון ועוד — בהתאמה אישית לצרכים הייחודיים של כל מטופל.
+      </p>
+      <p class="text-sand text-lg leading-relaxed">
+        אני מאמינה שכל אדם הוא עולם ומלואו, ושהתהליך הטיפולי חייב להיות מותאם לו — לקצב שלו, לשפה שלו, לצרכים שלו.
+      </p>
+    </div>
+  </section>
+
+  <!-- למי מתאים -->
+  <section class="relative overflow-hidden py-24 px-6 bg-cream-100">
+
+    <div class="blob-c absolute -top-16 -right-16 w-64 h-64 bg-rose-light opacity-40 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-4 text-center fade-in">למי מתאים הטיפול?</h2>
+      <p class="text-sand text-center mb-14 fade-in text-lg">לצעירים ומבוגרים שרוצים...</p>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="flex gap-4 items-start fade-in bg-white rounded-2xl px-5 py-4 shadow-sm">
+          <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="text-sand-text text-lg">לעבור תהליך של שינוי והתפתחות אישית</p>
+        </div>
+        <div class="flex gap-4 items-start fade-in bg-white rounded-2xl px-5 py-4 shadow-sm">
+          <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="text-sand-text text-lg">לקבל תמיכה בתקופה של משבר חיים</p>
+        </div>
+        <div class="flex gap-4 items-start fade-in bg-white rounded-2xl px-5 py-4 shadow-sm">
+          <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="text-sand-text text-lg">לעבד חוויות טראומטיות ולהתקדם</p>
+        </div>
+        <div class="flex gap-4 items-start fade-in bg-white rounded-2xl px-5 py-4 shadow-sm">
+          <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="text-sand-text text-lg">ללוות תהליך של אבל ואובדן</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- פרטים פרקטיים -->
+  <section id="practical" class="relative overflow-hidden py-24 px-6 bg-white">
+
+    <div class="blob-d absolute -bottom-20 -left-20 w-72 h-72 bg-sage-soft opacity-50 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-14 text-center fade-in">פרטים פרקטיים</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+
+        <div class="fade-in text-center">
+          <div class="blob-a bg-rose-soft px-5 py-7 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-1">מיקום</h3>
+            <p class="text-sand text-sm">זבולון 2, בקעה<br>ירושלים</p>
+            <p class="text-sand text-xs mt-1.5">+ טיפול בזום</p>
+          </div>
+        </div>
+
+        <div class="fade-in text-center">
+          <div class="blob-b bg-sage-soft px-5 py-7 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-1">משך פגישה</h3>
+            <p class="text-sand text-sm">60 דקות<br>שבועי</p>
+          </div>
+        </div>
+
+        <div class="fade-in text-center">
+          <div class="blob-c bg-cream-200 px-5 py-7 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-1">מחיר</h3>
+            <p class="text-sand text-sm">350 ₪<br>לפגישה</p>
+          </div>
+        </div>
+
+        <div class="fade-in text-center">
+          <div class="blob-d bg-rose-soft px-5 py-7 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-rose-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-sand-darker mb-1">שפת טיפול</h3>
+            <p class="text-sand text-sm">עברית</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- צור קשר -->
+  <section id="contact" class="relative overflow-hidden py-24 px-6 bg-cream-100">
+
+    <div class="blob-a absolute -top-20 -right-20 w-80 h-80 bg-rose-light opacity-35 pointer-events-none"></div>
+    <div class="blob-b absolute -bottom-16 -left-16 w-64 h-64 bg-sage-light opacity-30 pointer-events-none"></div>
+
+    <!-- עלה בוטני -->
+    <svg class="leaf-decor absolute bottom-8 right-8 w-24 h-40" viewBox="0 0 70 120" fill="none">
+      <path d="M35 115 C35 115 20 90 22 60 C24 38 35 10 35 10" stroke="#A8BAA3" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="20" cy="52" rx="13" ry="20" fill="#A8BAA3" opacity="0.7" transform="rotate(-30 20 52)"/>
+      <ellipse cx="50" cy="72" rx="11" ry="17" fill="#A8BAA3" opacity="0.6" transform="rotate(25 50 72)"/>
+      <ellipse cx="18" cy="82" rx="10" ry="15" fill="#A8BAA3" opacity="0.5" transform="rotate(-20 18 82)"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <h2 class="text-4xl font-bold text-sand-darker mb-4 text-center fade-in">צור קשר</h2>
+      <p class="text-sand text-center mb-14 fade-in text-lg">אשמח לשמוע ממך ולתאם פגישת היכרות ראשונית</p>
+
+      <div class="grid md:grid-cols-2 gap-14">
+
+        <!-- פרטי קשר -->
+        <div class="fade-in space-y-2">
+
+          <a href="tel:0525844014"
+             class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white transition-colors group">
+            <div class="w-12 h-12 blob-a bg-rose-soft flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-sand">טלפון</p>
+              <p class="font-semibold text-sand-text text-lg">052-5844014</p>
+            </div>
+          </a>
+
+          <a href="mailto:ayeletg12@gmail.com"
+             class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white transition-colors group">
+            <div class="w-12 h-12 blob-b bg-sage-soft flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-sage-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-sand">אימייל</p>
+              <p class="font-semibold text-sand-text">ayeletg12@gmail.com</p>
+            </div>
+          </a>
+
+          <a href="https://wa.me/972525844014" target="_blank" rel="noopener"
+             class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-sand">WhatsApp</p>
+              <p class="font-semibold text-sand-text">052-5844014</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4 p-4">
+            <div class="w-12 h-12 blob-c bg-cream-200 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-sand">קליניקה</p>
+              <p class="font-semibold text-sand-text">זבולון 2, בקעה, ירושלים</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- טופס קשר -->
+        <div class="fade-in">
+          <form onsubmit="handleSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-sand-dark text-sm font-medium mb-1.5">שם מלא</label>
+              <input type="text" name="name" required placeholder="השם שלך"
+                class="w-full px-4 py-3 rounded-2xl border border-cream-300 focus:outline-none focus:border-sand bg-white text-sand-text placeholder-cream-300">
+            </div>
+            <div>
+              <label class="block text-sand-dark text-sm font-medium mb-1.5">טלפון</label>
+              <input type="tel" name="phone" required placeholder="מספר הטלפון שלך"
+                class="w-full px-4 py-3 rounded-2xl border border-cream-300 focus:outline-none focus:border-sand bg-white text-sand-text placeholder-cream-300">
+            </div>
+            <div>
+              <label class="block text-sand-dark text-sm font-medium mb-1.5">הודעה (אופציונלי)</label>
+              <textarea name="message" rows="4" placeholder="במה אוכל לעזור לך?"
+                class="w-full px-4 py-3 rounded-2xl border border-cream-300 focus:outline-none focus:border-sand bg-white text-sand-text placeholder-cream-300 resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-sand hover:bg-sand-dark text-white font-semibold py-4 rounded-full transition-colors text-lg shadow-md">
+              שלח הודעה בWhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sand-darker text-cream-200 py-12 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-2xl font-bold text-white mb-2">איילת גלזר</p>
+      <p class="text-cream-300 mb-1">עובדת סוציאלית MSW</p>
+      <p class="text-cream-300 text-sm mb-6 opacity-70">זבולון 2, בקעה, ירושלים · 052-5844014</p>
+      <p class="text-cream-300 text-sm opacity-50">© 2025 כל הזכויות שמורות</p>
+    </div>
+  </footer>
+
+  <!-- כפתור WhatsApp צף -->
+  <a href="https://wa.me/972525844014" target="_blank" rel="noopener"
+     class="whatsapp-btn" aria-label="צור קשר בWhatsApp">
+    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name    = e.target.name.value.trim();
+      const phone   = e.target.phone.value.trim();
+      const message = e.target.message.value.trim();
+      const text = `שלום איילת, שמי ${name} (${phone}).${message ? ' ' + message : ' אשמח לתאם פגישה.'}`;
+      window.open('https://wa.me/972525844014?text=' + encodeURIComponent(text), '_blank');
+    }
+  </script>
+
+</body>
+</html>
