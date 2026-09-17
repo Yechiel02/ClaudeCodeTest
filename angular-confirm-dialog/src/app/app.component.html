@@ -1,0 +1,10 @@
+<main>
+  <h1>{{ title }}</h1>
+  <p>Demo of a reusable MatDialog-based Yes/No confirmation dialog.</p>
+
+  <button mat-flat-button color="warn" (click)="openConfirmDialog()">Delete item</button>
+
+  @if (result) {
+    <p data-testid="result">You chose: <strong>{{ result }}</strong></p>
+  }
+</main>
